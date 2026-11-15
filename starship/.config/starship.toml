@@ -18,7 +18,7 @@ format = '$directory$character'
 
 # Same blues as the wezterm "glacier_wave" scheme in ../../.wezterm.lua, sampled
 # from the icy blue wallpaper. The full palette, with every consumer and every
-# contrast ratio, is indexed in ../../palettes/glacier-wave.md.
+# contrast ratio, is indexed in ../../palettes/tahiti-waves-mist.md.
 #
 # Written as hex rather than as ANSI names ('cyan',
 # 'blue') so the prompt stays this exact palette even in a terminal themed
@@ -44,7 +44,7 @@ deep_water = '#0B222C'
 # they read as part of the palette rather than beside it. Derived in OKLab, not
 # sampled. Nothing renders them yet; they are defined here so the ramp lives
 # somewhere a config can reach, and are indexed with their roles and contrast in
-# ../../palettes/glacier-wave.md.
+# ../../palettes/tahiti-waves-mist.md.
 mist = '#0B222C'   # secondary text          7.67:1
 silt = '#88989E'   # dim text, comments      5.50:1
 scree = '#57666B'  # borders, separators     2.75:1, fill only

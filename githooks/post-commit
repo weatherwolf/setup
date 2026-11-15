@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # post-commit - restore the palette that was live before pre-commit swapped
-# the tree to glacier-wave. No-op when pre-commit left no marker.
+# the tree to tahiti-waves-mist. No-op when pre-commit left no marker.
 #
 # Installed by install.sh via `git config core.hooksPath githooks`.
 set -euo pipefail

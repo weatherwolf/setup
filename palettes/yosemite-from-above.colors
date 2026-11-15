@@ -33,7 +33,7 @@
 # the picture reads as, and this picture reads as cool white.
 #
 # Saturation 0.35: the chromatic axes' median chroma (0.025-0.034) over
-# goa-cove's 0.051 gives 0.5-0.65, pulled down further on purpose so the
+# goa-beaches's 0.051 gives 0.5-0.65, pulled down further on purpose so the
 # terminal is as pale as the snowfield. The 0.50 build was compared side by
 # side and read as a blue theme.
 #

@@ -1,15 +1,15 @@
-# goa-cove - machine-readable palette
+# goa-beaches - machine-readable palette
 #
 # Format: one role=hex per line, grouped into [sections] that carry no meaning
 # to a parser. Read it by line shape rather than by looking for an "=", since
 # comments contain those too:
 #
-#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' goa-cove.colors
+#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' goa-beaches.colors
 #
 # Sampled from an aerial photograph of a tropical cove, and HAND-CONFIGURED.
 # Reproduce it with:
 #
-#   tricolor.py --name goa-cove --ground 115 --accent 66 --detail 206 \
+#   tricolor.py --name goa-beaches --ground 115 --accent 66 --detail 206 \
 #               --leaf 138 --move reserve_1:accent
 #
 # Do NOT regenerate it with `palette.py build` - that emits the fixed two-axis

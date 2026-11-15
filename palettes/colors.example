@@ -12,7 +12,7 @@
 # theme.json, nvim init.lua. Contrast targets are against bg. Roles marked
 # "unrendered" are on the record but currently painted nowhere.
 #
-# For a filled-in, annotated example see coal-mine-canyon.colors.
+# For a filled-in, annotated example see arizonas-coal-mine-canyon.colors.
 
 [background]
 # wezterm window and tab bar background, active tab text, cursor_fg;
@@ -66,7 +66,7 @@ accent_vivid=#RRGGBB
 
 [reserve]
 # NOT spare: nvim-tree folder names and folder icon. Normally accent_bright's
-# hue a step darker (0.03 to 0.20 in L); coal-mine-canyon puts it on the
+# hue a step darker (0.03 to 0.20 in L); arizonas-coal-mine-canyon puts it on the
 # second colour instead. Must hold 4.5:1. Also starship cyan_deep (unused).
 reserve_1=#RRGGBB
 # starship azure (defined, unused). Good home for a third wallpaper colour.

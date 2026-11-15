@@ -1,4 +1,4 @@
-# wastelands-bart - machine-readable palette
+# california-wildflowers - machine-readable palette
 #
 # HAND-CONFIGURED by tricolor.py. Do NOT regenerate with
 # `palette.py build` - that emits the fixed two-axis seam and
@@ -25,7 +25,7 @@
 #   leaf stays 94     the text ramp is low-chroma, judged by dE not hue,
 #                     and keeps the field's golden cast.
 #
-# Saturation 1.45: image median chroma is 0.091 (1.78x goa-cove) but that
+# Saturation 1.45: image median chroma is 0.091 (1.78x goa-beaches) but that
 # is dominated by the field; the sky axis measures 0.064 (1.25x). 1.45
 # splits the difference. At 1.78 the collision resolver had to drag text
 # down to L 0.804; at 1.45 it lands at 0.828 (#D4C6A0, 9.68:1), a warm

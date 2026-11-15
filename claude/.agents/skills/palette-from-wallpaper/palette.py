@@ -59,7 +59,7 @@ CONFUSABLE_EXEMPT = {"cursor"}
 #
 # The two semantic floors are deliberately different. A primary axis is
 # mandatory - chrome has to go somewhere, so you accept whatever room the
-# wallpaper's hue allows, and 13 is what tea-terrace shipped at. A secondary
+# wallpaper's hue allows, and 13 is what tea-gardens-from-above shipped at. A secondary
 # axis is optional, so it has to earn its place: if it cannot be comfortable,
 # dropping it costs nothing.
 MIN_SEMANTIC_SEP_PRIMARY = 13.0
@@ -167,7 +167,7 @@ def circular_clusters(items, threshold):
 
     Single linkage, not "distance to the first member": a band can be wider
     than the threshold as long as it has no internal gap that wide. That is
-    what makes glacier-wave one wide band rather than two, which is the whole
+    what makes tahiti-waves-mist one wide band rather than two, which is the whole
     point of the 45-degree rule.
     """
     if not items:
@@ -485,7 +485,7 @@ def cmd_sample(args):
 def load_ladder(reference):
     """Per-role lightness, chroma and hue offset from a reference palette.
 
-    The ladder is data, not code. tea-terrace is the default because it is the
+    The ladder is data, not code. tea-gardens-from-above is the default because it is the
     deliberate narrow-band one: its offsets describe a tight band, which is
     what you want when placing a band inside a semantic gap.
     """
@@ -941,7 +941,7 @@ def main():
     b.add_argument("--secondary", type=float, default=None)
     b.add_argument("--width", type=float, default=1.0,
                    help="scale the reference band width (default 1.0)")
-    b.add_argument("--reference", default="tea-terrace")
+    b.add_argument("--reference", default="tea-gardens-from-above")
     b.add_argument("--out", default=None)
     b.add_argument("--force", action="store_true")
     b.set_defaults(func=cmd_build)

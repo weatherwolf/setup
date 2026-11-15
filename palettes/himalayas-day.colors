@@ -1,10 +1,10 @@
-# alpine-haze - machine-readable palette
+# himalayas-day - machine-readable palette
 #
 # Format: one role=hex per line, grouped into [sections] that carry no meaning
 # to a parser. Read it by line shape rather than by looking for an "=", since
 # comments contain those too:
 #
-#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' alpine-haze.colors
+#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' himalayas-day.colors
 #
 # Sampled from a Himalayan valley photograph. TWO colors: the forested massif
 # in the foreground carries the backgrounds and the text ramp, and the sky
@@ -29,7 +29,7 @@
 # reserve_1 to teal. The two axes are 116 degrees apart, well past the 45
 # needed to count as two colors rather than one wide band.
 #
-# Same 21 roles as glacier-wave and tea-terrace, and the same lightness and
+# Same 21 roles as tahiti-waves-mist and tea-gardens-from-above, and the same lightness and
 # chroma per role - that ladder is tuned for readability and is reused
 # unchanged. Only the hue moved, and accent's lightness was raised from 0.615
 # to 0.619, because WCAG luminance is hue-dependent and holding L across a hue
@@ -38,7 +38,7 @@
 # Provenance, measured rather than asserted (palette.py check --image):
 # 20 of the 21 roles sit within dE 0.03 of a color the photograph actually
 # contains. Only cursor is extrapolated, at dE 0.031. The text ramp is genuine,
-# unlike tea-terrace's, because this image has lit snow to sample: its maximum
+# unlike tea-gardens-from-above's, because this image has lit snow to sample: its maximum
 # lightness is 0.965 against text_bright's 0.966, though that top rung matches
 # only the extreme highlights rather than a broad region.
 #

@@ -3,7 +3,7 @@
 
 `palette.py build` emits a fixed two-axis seam. This is the escape hatch: it
 puts four hue groups on the 21 roles and boosts saturation, then re-solves
-lightness so contrast still holds. The defaults below are goa-cove's, which is
+lightness so contrast still holds. The defaults below are goa-beaches's, which is
 the worked example the skill documents.
 
 Usage:
@@ -101,7 +101,7 @@ def max_chroma(L, H, margin=0.92):
     """Largest chroma at this lightness and hue that survives the sRGB round trip.
 
     Without this cap a boosted dark color clips a channel to zero: the emitted
-    hex is not the color that was asked for, and it bands on screen. goa-cove's
+    hex is not the color that was asked for, and it bands on screen. goa-beaches's
     bg came out #1B2300 before the cap and #2A1C09 after.
     """
     lo, hi = 0.0, 0.4
@@ -205,7 +205,7 @@ def main():
                         "accent_vivid; SECONDARY takes every role that visibly "
                         "carries colour. Equivalent to --ground M --leaf M "
                         "--accent S --detail S --move accent_vivid:ground. "
-                        "sequioa-morning is the worked example.")
+                        "sequoia-morning is the worked example.")
     p.add_argument("--ground", type=float, default=None)
     p.add_argument("--accent", type=float, default=None)
     p.add_argument("--detail", type=float, default=None,
@@ -215,13 +215,13 @@ def main():
                         "gamut and border handling")
     p.add_argument("--saturation", type=float, default=1.0,
                    help="scale every chroma boost. 1.0 is the vibrant default "
-                        "tuned for goa-cove. Match it to the wallpaper: divide "
-                        "the image's median chroma by goa-cove's 0.051. A "
+                        "tuned for goa-beaches. Match it to the wallpaper: divide "
+                        "the image's median chroma by goa-beaches's 0.051. A "
                         "hazy, desaturated photo wants roughly 0.55, and "
                         "building it at 1.0 misrepresents the image.")
     p.add_argument("--leaf", type=float, default=None,
                    help="text ramp hue; defaults to --ground")
-    p.add_argument("--reference", default="tea-terrace")
+    p.add_argument("--reference", default="tea-gardens-from-above")
     p.add_argument("--out", default=None)
     p.add_argument("--force", action="store_true")
     p.add_argument("--lightness", action="append", default=[],

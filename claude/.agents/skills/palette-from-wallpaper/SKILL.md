@@ -64,7 +64,7 @@ Below 45 you have one color with variation, not two colors. This is not a close
 call in practice: 45 degrees is roughly the distance from blue to teal, and
 people name those differently. Anything tighter is "blue with some variation."
 
-`glacier-wave` is the worked example. Its roles span 48 degrees of hue with a 25
+`tahiti-waves-mist` is the worked example. Its roles span 48 degrees of hue with a 25
 degree gap in the middle, and for a while that got described as a two-color
 palette. It is not. Every consecutive pair of its roles is closer than 45
 degrees apart, so it is one wide band. Say it that way.
@@ -92,7 +92,7 @@ rose / crimson      336.3 ->   2.8     27             best case 13
 binding floor of 20.**
 
 The asymmetry is the point. A primary is mandatory: chrome has to go somewhere,
-so you accept whatever room the wallpaper's hue allows. `tea-terrace` shipped
+so you accept whatever room the wallpaper's hue allows. `tea-gardens-from-above` shipped
 with `text_muted` 12.8 degrees from teal, and that was the right call because
 green has nowhere better to go. A secondary is optional: if it cannot be
 comfortable, dropping it costs nothing, so it has to earn its place.
@@ -144,7 +144,7 @@ sampled rather than invented.
 
 ## Step 2a. Two colors: the preferred division
 
-For a two-colour wallpaper this is the division to use. `sequioa-morning` is the
+For a two-colour wallpaper this is the division to use. `sequoia-morning` is the
 worked example and one flag reproduces it:
 
 ```bash
@@ -189,7 +189,7 @@ separately when the major's hue had to be shifted far enough to clear a semantic
 colour that the text reads as the wrong colour - see Step 2b.
 
 Which colour should be MAJOR is not the one with the larger share. In
-`sequioa-morning` green covers 56.4% of the photograph and bark only 31.0%, and
+`sequoia-morning` green covers 56.4% of the photograph and bark only 31.0%, and
 bark is still the major, because share measures how much of a picture a colour
 covers, not what should carry a terminal's ground. Pick the one that reads as
 substrate, and check it has dark pixels to sample.
@@ -202,7 +202,7 @@ and X is the DOMINANT colour, putting the minority colour on the accents does
 the opposite of what was asked: the terminal's visible chrome ends up the
 colour the wallpaper has least of.
 
-`coal-mine-canyon` is the worked example. Rust covers 63% of the photograph
+`arizonas-coal-mine-canyon` is the worked example. Rust covers 63% of the photograph
 and blue-grey rock 21%; the VERDICT said `--primary 37 --secondary 222`,
 which would have made a rust terminal with blue borders, cursor and file
 tree. The brief was the red. So the dominant colour took BOTH the ground and
@@ -232,7 +232,7 @@ Three things make this work rather than turning into a one-colour palette:
   as a colour. It is present, it is the photograph's counterpoint, and it
   never carries chrome.
 - **`--move reserve_1:accent` is mandatory here**, or folders come out in the
-  minority colour against files in the dominant one (the goa-cove mistake).
+  minority colour against files in the dominant one (the goa-beaches mistake).
 
 Check that the dominant colour has dark pixels before doing this: it is
 taking `bg`. Rust did (p05 0.29), so all four backgrounds were genuine
@@ -256,7 +256,7 @@ accent   border cursor accent accent_bright accent_light accent_soft accent_vivi
 detail   text_muted text_dim reserve_1..4
 ```
 
-`goa-cove` is the worked example and those are its exact arguments; running
+`goa-beaches` is the worked example and those are its exact arguments; running
 them reproduces the shipped file. What each choice is for:
 
 **The third color goes on `text_muted` and `text_dim`, not on the whole text
@@ -268,7 +268,7 @@ are also the visible ones downstream: `text_muted` is Claude's `inactive`, and
 `brights[0]`.
 
 **`leaf` exists because clearing a semantic hue can change what color the text
-reads as.** goa-cove's jungle green measured at 135, 8 degrees from catppuccin
+reads as.** goa-beaches's jungle green measured at 135, 8 degrees from catppuccin
 green, so the ground moved to 115 - and at 115 the text read as yellow, not
 green. Splitting them keeps the backgrounds safely olive at 22 degrees of
 clearance while the text carries the photograph's actual foliage hue at 138.
@@ -278,18 +278,18 @@ About 20 degrees apart shows as a tint difference, not as two colors. Leave
 **Saturation is boosted at the dark end and tapered at the light end.** The
 ladder is flattest in the darks, which is what reads as drab; the near-white
 text roles have to stay near-white or the whole terminal takes on a tint.
-goa-cove's `bg` goes from chroma 0.034 to 0.055 while `text_bright` moves only
+goa-beaches's `bg` goes from chroma 0.034 to 0.055 while `text_bright` moves only
 0.009 to 0.012. Do not scale uniformly.
 
 **Match `--saturation` to the wallpaper, or two photographs with the same hues
-produce the same palette.** The boost constants are tuned for goa-cove, whose
+produce the same palette.** The boost constants are tuned for goa-beaches, whose
 image has median chroma 0.051. Divide your image's median chroma by that and
-pass the ratio. `sequioa-morning` shares almost exactly goa-cove's hues - ground
+pass the ratio. `sequoia-morning` shares almost exactly goa-beaches's hues - ground
 116 against 115, accent 65 against 66 - and is a completely different palette
 only because its photograph measures 0.030 and it was built at 0.60. A hazy or
 overcast image built at 1.0 does not look like itself.
 
-Muting also improves provenance: `sequioa-morning` is the only palette here
+Muting also improves provenance: `sequoia-morning` is the only palette here
 where all 21 roles are genuine samples, because low chroma keeps every value
 inside the range the photo actually covers.
 
@@ -299,14 +299,14 @@ defaults to `--ground`, so you keep the saturation control, the gamut cap, the
 does not have.
 
 **Every value is capped at 92% of the sRGB gamut ceiling for its lightness and
-hue.** Without the cap a boosted dark color clips a channel to zero - goa-cove's
+hue.** Without the cap a boosted dark color clips a channel to zero - goa-beaches's
 `bg` came out `#1B2300` - so the emitted hex is not the color requested, and it
 bands. The cap is why `bg` cannot be pushed further: at that lightness it is
 already at the edge.
 
 **`border` needs both its lightness and its chroma overridden, not scaled.** At
 the ladder's 0.500 and 0.020 a warm border renders as dark brown and reads as
-grey. goa-cove's is 0.575 and 0.100, a visible gold at 3.7:1.
+grey. goa-beaches's is 0.575 and 0.100, a visible gold at 3.7:1.
 
 ### Judge low-chroma roles by distance, not by hue
 
@@ -331,7 +331,7 @@ still holding 4.5:1. It reports every move it makes. Lightness is the lever
 because it buys distance without touching hue, whereas cutting chroma undoes
 the reason the color was placed there.
 
-Two real catches came out of this on goa-cove, both invisible to a hue check.
+Two real catches came out of this on goa-beaches, both invisible to a hue check.
 `accent_bright` landed dE 0.062 from catppuccin `yellow` at matching chroma,
 which matters because it now paints the whole nvim file tree while yellow means
 warning - fixed by dropping its lightness to 0.820. And when a role does need
@@ -347,7 +347,7 @@ the resolver walks `accent_bright` up until it clears pink at L 0.92, where
 it is a near-white that paints the whole nvim file tree the same as body
 text, and `reserve_1` gets walked DOWN to clear red, leaving folders 0.25
 darker than files. `--lightness` pins do not help: the resolver runs after
-them and moves the role again. `coal-mine-canyon` hit all of this.
+them and moves the role again. `arizonas-coal-mine-canyon` hit all of this.
 
 The way out is the rule's own chroma clause: a role under 60% of the status
 colour's chroma is exempt, because a pale colour cannot masquerade as a
@@ -367,7 +367,7 @@ from a python one-liner rather than trusting the arithmetic; a grid over
 L x C x hue takes seconds and shows the exact edge.
 
 So the rule is: **saturated roles get distance from lightness, pastel roles
-get it from chroma.** The goa-cove advice above is for the saturated ones.
+get it from chroma.** The goa-beaches advice above is for the saturated ones.
 
 ### Look at it before you check it
 
@@ -381,7 +381,7 @@ sips -s format png out.bmp --out out.png     # then Read out.png
 ```
 
 It is pure stdlib (writes a BMP by hand, since there is no PIL). The
-numbers decided between warm ground and cool ground for `coal-mine-canyon`
+numbers decided between warm ground and cool ground for `arizonas-coal-mine-canyon`
 only after the strips showed the cool one reading as a stock teal theme.
 
 ### Mark it, or it will be regenerated
@@ -393,7 +393,7 @@ layout with the default two-axis seam.
 ## Step 3. The ladder, and the trap in it
 
 Every palette reuses one lightness and chroma ladder, tuned so the text roles
-clear 4.5:1. `build` reads it from a reference palette (`tea-terrace` by
+clear 4.5:1. `build` reads it from a reference palette (`tea-gardens-from-above` by
 default, because it is the deliberate narrow-band one) and remaps only the hue.
 
 **The trap: holding lightness and chroma fixed while changing hue does NOT hold
@@ -422,7 +422,7 @@ SAMPLED from the wallpaper and which were EXTRAPOLATED up the hue axis.
 
 Check the wallpaper's lightness distribution before promising a text ramp.
 `text_bright` needs lightness 0.967. The tea plantation photo's 95th percentile
-was 0.629 and its maximum was 0.814, so `tea-terrace`'s entire text ramp is
+was 0.629 and its maximum was 0.814, so `tea-gardens-from-above`'s entire text ramp is
 invented, while its dark roles are real samples within dE 0.002 of pixels in the
 image. `sample` prints this and warns when it applies.
 
@@ -544,10 +544,10 @@ never hand-edit them, or they will go stale again the next time.
 Existing palettes:
 
 ```
-glacier-wave      hue 203.7 - 251.8   48 deg wide   min sep 24.0 (cursor to teal)     single
-tea-terrace       hue 157.8 - 169.9   12 deg wide   min sep 12.8 (text_muted to teal) single
-coal-mine-canyon  hue 30.9 - 43.0 + 220-225          min sep 28 (accent_vivid to red)  duo, dominant on accents
-yosemite-from-above  hue 251-268 + 65-75             min sep 14 (text_muted to yellow, C 0.02)  near-grey, river as detail only
+tahiti-waves-mist          hue 203.7 - 251.8   48 deg wide   min sep 24.0 (cursor to teal)     single
+tea-gardens-from-above     hue 157.8 - 169.9   12 deg wide   min sep 12.8 (text_muted to teal) single
+arizonas-coal-mine-canyon  hue 30.9 - 43.0 + 220-225          min sep 28 (accent_vivid to red)  duo, dominant on accents
+yosemite-from-above        hue 251-268 + 65-75             min sep 14 (text_muted to yellow, C 0.02)  near-grey, river as detail only
 ```
 
 `yosemite-from-above` is the worked example for a near-white photograph: the
@@ -557,13 +557,13 @@ provenance) and through wezterm's 0.8 opacity over white the hue-70 brown
 blended to khaki and read green. The rebuilt palette is the snow-shadow blue
 at saturation 0.35 everywhere, with the river only on `text_muted`/`text_dim`.
 
-`coal-mine-canyon` is the worked example for a duo where the dominant colour
+`arizonas-coal-mine-canyon` is the worked example for a duo where the dominant colour
 takes the accents (Step 2a, "When the second colour must NOT be the accent")
 and for the warm-family pastel trap ("Judge low-chroma roles by distance").
 
-`tea-terrace` is narrow because it had to be: the green gap is 40 degrees, so a
+`tea-gardens-from-above` is narrow because it had to be: the green gap is 40 degrees, so a
 band centered on its midpoint of 162.7 is the best available and 20 degrees is
-the theoretical ceiling. `glacier-wave` is wide because it sits in the
+the theoretical ceiling. `tahiti-waves-mist` is wide because it sits in the
 122-degree blue gap and could afford to be.
 
 The 21 roles, in canonical order:
@@ -607,7 +607,7 @@ right by default:
 
 `tricolor.py` is where this goes wrong. If you park the reserves on a third
 colour to record it - which Step 2b tells you to do - `reserve_1` lands on the
-wrong axis and folders come out a different colour from files. goa-cove hit
+wrong axis and folders come out a different colour from files. goa-beaches hit
 exactly this: cyan folders against gold files, 146 degrees apart. The fix is
 `--move reserve_1:accent`, which puts it back in the highlight family and leaves
 `reserve_2..4` to carry the third colour.
@@ -629,8 +629,8 @@ different claim. With all fourteen in play the widest gap on the wheel is the
 56-degree olive one between yellow and green, and nothing clears 30 degrees.
 
 This is advisory, not a gate, and deliberately so. Measured against all
-fourteen, every palette in this repo collides: glacier-wave's `cursor` is dE
-0.011 from catppuccin `sky` and tea-terrace's is 0.032 from `teal`. Both look
+fourteen, every palette in this repo collides: tahiti-waves-mist's `cursor` is dE
+0.011 from catppuccin `sky` and tea-gardens-from-above's is 0.032 from `teal`. Both look
 fine, because a cursor is a block of color rather than text and nothing is lost
 if it resembles a syntax color. A hard gate here would reject palettes that
 demonstrably work.

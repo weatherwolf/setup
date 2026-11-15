@@ -24,7 +24,6 @@ vim.keymap.set("n", "<leader>lo", function()
 return "o" .. os.date("[%d-%m-%Y %H:%M:%S] ")
 end, { expr = true, desc = "Insert timestamped log line" })
 
-
 -- Bootstrap lazy.nvim (auto-installs if not present)
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
@@ -66,7 +65,7 @@ require("lazy").setup({
       -- wilder) keep a solid mantle background so they read as a layer above
       -- the buffer rather than as text floating over the wallpaper.
       -- Folder names and icons are chrome, not meaning: they carry structure,
-      -- not pass/fail, so by the two-families rule in palettes/glacier-wave.md
+      -- not pass/fail, so by the two-families rule in palettes/tahiti-waves-mist.md
       -- they belong to glacier rather than to catppuccin. Left alone they are
       -- catppuccin blue, and the expand arrows sit on overlay0 at 3.36:1,
       -- which that doc already flags as too low.
@@ -79,7 +78,7 @@ require("lazy").setup({
       require("catppuccin").setup({
         transparent_background = true,
         custom_highlights = {
-          -- Folders are reserve_1. In coal-mine-canyon it sits on the pale
+          -- Folders are reserve_1. In arizonas-coal-mine-canyon it sits on the pale
           -- blue-grey rock (hue 222, L 0.80) beside rust files at L 0.82, by
           -- request, so folder/file is told apart by hue rather than lightness.
           -- Other palettes keep reserve_1 in the accent family; the palette
@@ -95,6 +94,8 @@ require("lazy").setup({
           -- accent_bright, 10.68:1. Files are the brighter of the pair.
           NvimTreeNormal = { fg = "#ADDBE9" },
           NvimTreeImageFile = { fg = "#ADDBE9" },
+          LineNr = { fg = "#ADDBE9" },
+          CursorLineNr = { fg = "#ADDBE9" },
           -- A plain file gets no highlight group and falls through to
           -- NvimTreeNormal, but these four have their own and would otherwise
           -- stay catppuccin: executables, special files (README, Makefile),

@@ -1,10 +1,10 @@
-# granite-shallows - machine-readable palette
+# tahoe-day - machine-readable palette
 #
 # Format: one role=hex per line, grouped into [sections] that carry no meaning
 # to a parser. Read it by line shape rather than by looking for an "=", since
 # comments contain those too:
 #
-#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' granite-shallows.colors
+#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' tahoe-day.colors
 #
 # Sampled from an alpine lake shore: deep blue water and sky, turquoise
 # shallows, granite boulders, snow on the far range.
@@ -39,7 +39,7 @@
 # TOP OF THE TEXT RAMP IS NOT: the image never exceeds lightness 0.892 and
 # text_bright needs 0.967, so text_bright, text, cursor and accent_bright are
 # extrapolated up the hue axis. This wallpaper has no lit snow close enough to
-# sample, unlike alpine-haze's.
+# sample, unlike himalayas-day's.
 #
 # Semantic colors stay catppuccin mocha. Claude Code's shimmers are computed
 # from the roles below by palettes/recompute_shimmers.py, not stored here.
