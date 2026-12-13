@@ -45,7 +45,7 @@ Machine-specific Claude overrides go in `~/.claude/settings.local.json`
 ## Git hooks
 
 `githooks/` holds the repo's own git hooks; `install.sh` points
-`core.hooksPath` at it. `pre-commit` swaps the tree to the `glacier-wave`
+`core.hooksPath` at it. `pre-commit` swaps the tree to the `tahiti-waves-mist`
 palette (via `update_palette.sh`) and stages the files it touched, so commits
 never carry whatever palette happens to be live. `post-commit` swaps the live
 palette back. Note that a file the swap touches is staged whole, so partially

@@ -1,0 +1,53 @@
+# los-angeles-airport - machine-readable palette
+#
+# HAND-CONFIGURED by tricolor.py. Do NOT regenerate with
+# `palette.py build` - that emits the fixed two-axis seam and
+# would silently discard the layout below.
+#
+# ground 250, leaf 250, accent 250, detail 250, saturation 0.31.
+#
+# Wallpaper: aerial of LAX terminals and the 105/Sepulveda interchange,
+# shot straight down in late haze. 66% of pixels are effectively grey
+# (chroma < 0.02); median chroma 0.016, so saturation 0.31 (0.016/0.051).
+#
+# ONE colour. The slate-blue haze at hue 250 carries 76.6% of the
+# chroma-weighted share. Rejected: 206 (teal-grey tarmac shadow, 13.9%,
+# only 44 deg from 250), 130 (trees, 2.2%, 13 deg from green), 273
+# (2.1%, 23 deg from the axis). Single band 240.7 - 257.0, inside the
+# blue gap; nearest status colour is teal at 58 deg (accent_bright).
+#
+# Provenance (check --image): 20 of 21 roles SAMPLED within dE 0.015
+# of a real pixel. text_bright is EXTRAPOLATED (dE 0.033) - the photo
+# only reaches L 0.967 in a few specular highlights (aircraft roofs).
+#
+# Accepted: accent at 4.52:1 sits on the line (lifted 0.615 -> 0.619);
+# reserve_1 moved onto the accent group so folders match files.
+
+[background]
+bg=#191F28
+bg_surface=#232C37
+bg_raised=#393E44
+bg_selection=#445162
+
+[text]
+text_bright=#F2F4F6
+text=#DBE2E9
+text_secondary=#ACB1B7
+text_muted=#99A3AE
+text_dim=#7F8C9A
+text_hint=#90959B
+
+[chrome]
+border=#6B7B8B
+cursor=#BFD0DE
+accent=#76879E
+accent_bright=#B6C7D4
+accent_light=#ABC0D1
+accent_soft=#9FABBC
+accent_vivid=#93ADC2
+
+[reserve]
+reserve_1=#9BB0C3
+reserve_2=#8DA1B7
+reserve_3=#8195AD
+reserve_4=#455465

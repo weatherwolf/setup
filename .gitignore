@@ -28,5 +28,5 @@ palettes/.applied.colors
 zsh/.zshrc.aikido-backup
 
 # Marker left by githooks/pre-commit for post-commit: the palette that was
-# live before the commit swapped the tree to glacier-wave. Local state.
+# live before the commit swapped the tree to tahiti-waves-mist. Local state.
 palettes/.palette-before-commit

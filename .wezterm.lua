@@ -4,7 +4,7 @@ local config = wezterm.config_builder()
 
 -- "glacier_wave": an icy blue scheme sampled from the desktop wallpaper (pale
 -- ice highlights through to deep water shadow). Indexed, with every consumer
--- and every contrast ratio, in palettes/glacier-wave.md.
+-- and every contrast ratio, in palettes/tahiti-waves-mist.md.
 --
 -- Only the non-ANSI slots are set below: default fg/bg, cursor, selection, the
 -- split divider, the scrollbar thumb, and the tab bar. Those account for most

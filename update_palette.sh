@@ -49,6 +49,11 @@ replaceColors() {
 	do
 		sed -i '' "${sed_args[@]}" "$file"
 		echo "  updated $file"
+		# stdout is silenced below, so callers that need the list (pre-commit
+		# stages these files) pass a path to collect it in instead.
+		if [ -n "$PALETTE_TOUCHED_FILE" ]; then
+			echo "$file" >> "$PALETTE_TOUCHED_FILE"
+		fi
 	done
 }
 
@@ -195,4 +200,8 @@ clearShellPanes
 # The invoking pane runs this script in the foreground, not zsh, so
 # clearShellPanes skips it. Clear it directly, but only when fd 3 is a real
 # terminal: under a capturing runner the escape codes would print as text.
-[ -n "$HERDR_PANE_ID" ] && [ -t 3 ] && clear >&3
+# An if, not an && chain: as the last line, a false test would become the
+# script's exit status, and pre-commit (set -o pipefail) would abort the commit.
+if [ -n "$HERDR_PANE_ID" ] && [ -t 3 ]; then
+	clear >&3
+fi

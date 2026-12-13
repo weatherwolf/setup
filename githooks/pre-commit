@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# pre-commit - pin the committed palette to glacier-wave.
+# pre-commit - pin the committed palette to tahiti-waves-mist.
 #
 # The live palette is swapped freely with update_palette.sh, which rewrites
 # hexes across every config. Without this hook each commit drags the palette
 # of the moment along as noise. So: if the working tree is on another palette,
-# swap it to glacier-wave right before the commit and stage every file the
+# swap it to tahiti-waves-mist right before the commit and stage every file the
 # swap touched. post-commit swaps back to what was live.
 #
 # Installed by install.sh via `git config core.hooksPath githooks`.
@@ -15,7 +15,7 @@ REPO_DIR="$(git rev-parse --show-toplevel)"
 PALETTE_DIR="$REPO_DIR/palettes"
 CURRENT_FILE="$PALETTE_DIR/current_pallete.txt"
 RESTORE_FILE="$PALETTE_DIR/.palette-before-commit"
-TARGET="glacier-wave"
+TARGET="tahiti-waves-mist"
 
 current="$(cat "$CURRENT_FILE" 2>/dev/null || true)"
 if [[ -z "$current" || "$current" == "$TARGET" ]]; then
@@ -27,12 +27,15 @@ echo "pre-commit: live palette is $current, swapping to $TARGET for the commit"
 # swap so a swap that fails halfway still leaves a record of where we were.
 echo "$current" > "$RESTORE_FILE"
 
-# update_palette.sh prints "  updated <file>" per rewritten file; stage those.
-# Fail the commit if the swap fails: better no commit than a half-swapped one.
-touched="$("$REPO_DIR/update_palette.sh" "$TARGET" | tee /dev/stderr | sed -n 's/^  updated //p')"
+# update_palette.sh silences its stdout, so it reports each rewritten file by
+# appending the path to PALETTE_TOUCHED_FILE; stage those. Fail the commit if
+# the swap fails: better no commit than a half-swapped one.
+touched_file="$(mktemp)"
+trap 'rm -f "$touched_file"' EXIT
+PALETTE_TOUCHED_FILE="$touched_file" "$REPO_DIR/update_palette.sh" "$TARGET"
 
-if [[ -n "$touched" ]]; then
-    printf '%s\n' "$touched" | xargs git add --
+if [[ -s "$touched_file" ]]; then
+    tr '\n' '\0' < "$touched_file" | xargs -0 git add --
 fi
 # Not in the "updated" list: current_pallete.txt is written directly, and
 # theme.json's shimmers are recomputed by a separate step.

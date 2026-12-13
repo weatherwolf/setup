@@ -1,22 +1,22 @@
-# tea-terrace - machine-readable palette
+# tea-gardens-from-above - machine-readable palette
 #
 # Format: one role=hex per line, grouped into [sections] that carry no
 # meaning to a parser. Read it by line shape rather than by looking for an
 # "=", since comments contain those too:
 #
-#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' tea-terrace.colors
+#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' tea-gardens-from-above.colors
 #
 # Sampled from an aerial photograph of terraced tea fields. Same 21 roles as
-# glacier-wave, and the same lightness and chroma per role - that ladder was
+# tahiti-waves-mist, and the same lightness and chroma per role - that ladder was
 # tuned for readability and is reused unchanged. Only the hue moved.
 #
 # The hue band is deliberately narrow: 158-170, about 10 degrees, where
-# glacier-wave spans 25. Chrome carries no information, so it may be
+# tahiti-waves-mist spans 25. Chrome carries no information, so it may be
 # monochrome. Here it must be: catppuccin green sits at hue 142.7 and teal at
 # 182.7, and a green chrome cannot be far from both. 163 is the midpoint, so
 # the band centered there maximizes the smaller of the two separations.
 # Consumed roles land 16.5 degrees from green and 12.8 from teal. In
-# glacier-wave those figures were 64 and 24 - this palette is tighter, and
+# tahiti-waves-mist those figures were 64 and 24 - this palette is tighter, and
 # semantic colors rely more on lightness and chroma to stand out.
 #
 # The dark roles are sampled: bg, bg_surface, bg_selection and reserve_4 all
@@ -24,7 +24,7 @@
 # roles are NOT. The image has no light cool pixels at all - its 95th
 # percentile lightness is 0.629 against text_bright's 0.967 - so the text ramp
 # is extrapolated up this hue axis rather than sampled. That is a real
-# difference from glacier-wave, whose wallpaper contained lit ice to sample.
+# difference from tahiti-waves-mist, whose wallpaper contained lit ice to sample.
 #
 # Semantic colors (pass/fail, added/removed, warnings, syntax) are constant
 # across palettes and stay catppuccin mocha. Claude Code's derived values are

@@ -1,4 +1,4 @@
-# glacier-wave
+# tahiti-waves-mist
 
 Source of truth for every color in this environment: what it is, and where it
 is written down. Read this instead of opening five config files.

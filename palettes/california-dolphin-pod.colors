@@ -39,7 +39,7 @@
 # Folders (reserve_1, L 0.730) sit one step under files (accent_bright,
 # L 0.751), as the other palettes do, but in grey against blue files.
 #
-# Saturation 1.5: the photograph's median chroma is 0.150, 2.9x goa-cove's
+# Saturation 1.5: the photograph's median chroma is 0.150, 2.9x goa-beaches's
 # 0.051. A 2.94 build was compared side by side and clipped into a garish
 # ultramarine (reserve_4 came out #003CCE); 1.5 still reads as deep ocean.
 #

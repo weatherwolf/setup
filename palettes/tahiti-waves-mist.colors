@@ -1,10 +1,10 @@
-# glacier-wave - machine-readable palette
+# tahiti-waves-mist - machine-readable palette
 #
 # Format: one role=hex per line, grouped into [sections] that carry no
 # meaning to a parser. Read it by line shape rather than by looking for an
 # "=", since comments contain those too:
 #
-#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' glacier-wave.colors
+#   grep -E '^[A-Za-z_][A-Za-z0-9_]*=#[0-9A-Fa-f]{6}$' tahiti-waves-mist.colors
 #
 # That pattern also rejects a malformed hex instead of passing it through,
 # which is what you want: an invalid value should fail loudly here rather
@@ -19,7 +19,7 @@
 #
 #   Semantic colors (pass/fail, added/removed, warnings, syntax) are constant
 #   across palettes, not variables of one. They stay catppuccin mocha, and
-#   live in glacier-wave.md.
+#   live in tahiti-waves-mist.md.
 #
 #   Claude Code's derived values (shimmers and fills) are that app's own key
 #   names, computed from the roles below rather than independent of them.
@@ -31,7 +31,7 @@
 # are written uppercase and the catppuccin and derived families lowercase.
 # Match case-insensitively when substituting.
 #
-# This file and glacier-wave.md are both maintained by hand and must agree.
+# This file and tahiti-waves-mist.md are both maintained by hand and must agree.
 # Generating the doc's tables from this file is issue #1.
 
 [background]
